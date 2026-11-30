@@ -29,6 +29,23 @@
       ]
     },
     {
+      id: 'accra-psychiatric-2025',
+      tag: 'Donation', date: 'Dec 19, 2025',
+      title: 'Supporting Mental Health: Donation to Accra Psychiatric Hospital',
+      excerpt: 'In collaboration with Raymah’s Corner, PureEden Foundation donated essential food items, water, and hygiene supplies to Accra Psychiatric Hospital.',
+      hero: IMG + 'news/accra-psychiatric-2025.jpg',
+      body: [
+        'On Friday, December 19, 2025, PureEden Foundation — in collaboration with Raymah’s Corner — visited Accra Psychiatric Hospital to donate essential food provisions and hygiene supplies in support of patients and mental health care.',
+        'Meeting with hospital nursing leadership at the Nursing Administration block, the PEF team handed over bags of jasmine rice, gallons of cooking oil, cartons of mackerel in tomato sauce, packs of bottled water, and bulk toilet rolls.',
+        'The year-end outreach reflects PureEden Foundation’s commitment to standing with vulnerable and often overlooked communities across Ghana, ensuring that patients receiving mental health care are supported with dignity and practical relief.',
+        'Nursing administrators expressed warm gratitude to PureEden Foundation and Raymah’s Corner for the timely festive-season support.'
+      ],
+      gallery: [
+        IMG + 'gallery/aph2025-1.jpg', IMG + 'gallery/aph2025-2.jpg', IMG + 'gallery/aph2025-3.jpg',
+        IMG + 'gallery/aph2025-4.jpg', IMG + 'gallery/aph2025-5.jpg', IMG + 'gallery/aph2025-6.jpg'
+      ]
+    },
+    {
       id: 'darkuman',
       tag: 'Event', date: 'May 28, 2025',
       title: 'Menstrual Hygiene Day Commemoration at Darkuman JHS',
@@ -92,8 +109,14 @@
   ];
 
   const EVENTS = [
+    { id: 'e-dec-2026', type: 'upcoming', day: '15', month: 'Dec', title: 'Sponsored Community Outreach', meta: 'Tentative: Dec 15, 2026 · Accra (Mental Hospital · Head Porters · Street Children)',
+      detail: 'Three Causes. One Mission. Spreading Hope. Our year-end outreach supports patients at Accra Psychiatric Hospital (adult personal care & toiletries), head porters (clean clothes & provisions), and street children (books & stationery).',
+      campaign: { flyer: true, end: 'Dec 15, 2026 (Tentative)', img: IMG + 'events/dec-2026-outreach.jpg',
+        desc: 'Join PureEden Foundation on December 15, 2026 (tentative) for our Sponsored Community Outreach across three causes in Accra: Mental Hospital (adult personal care & toiletries), Head Porters (gently-used clothes & food provisions), and Street Children (books & stationery). Because every life matters.' } },
     { id: 'e0', type: 'past', day: '08', month: 'Jun', title: '2026 Menstrual Hygiene Day Commemoration', meta: 'June 2026 · Ablekuma West Municipality',
       detail: 'A multi-school Menstrual Hygiene Day symposium and major sanitary pad donation in partnership with the Ablekuma West Municipal Education Directorate (SHEP) and Ghana Health Service.', articleId: 'mhd-2026' },
+    { id: 'e6', type: 'past', day: '19', month: 'Dec', title: 'Donation to Accra Psychiatric Hospital', meta: 'Dec 19, 2025 · Accra (with Raymah’s Corner)',
+      detail: 'In collaboration with Raymah’s Corner, PEF donated jasmine rice, cooking oil, mackerel, water, and bulk toiletries to Accra Psychiatric Hospital.', articleId: 'accra-psychiatric-2025' },
     { id: 'e3', type: 'past', day: '28', month: 'May', title: 'Menstrual Hygiene Day Commemoration at Darkuman JHS', meta: 'May 28, 2025 · Darkuman 1 JHS, Accra',
       detail: 'Under the theme “Breaking the Silence: Empowering Young Minds Through Menstrual Health Education,” PEF brought together 100 students and teachers for menstrual health education and sanitary pad distribution.', articleId: 'darkuman' },
     { id: 'e4', type: 'past', day: '18', month: 'Oct', title: 'Donation at Akropong School for the Blind', meta: 'Oct 18, 2024 · Eastern Region',
@@ -409,12 +432,11 @@
         '<p class="meta">' + esc(e.meta) + '</p>';
     if (c) {
       inner +=
-        '<div class="campaign-hero"><img src="' + c.img + '" alt="' + esc(e.title) + '"></div>' +
+        '<div class="campaign-hero' + (c.flyer ? ' is-flyer' : '') + '"><img src="' + c.img + '" alt="' + esc(e.title) + '"></div>' +
         '<p class="desc">' + esc(c.desc) + '</p>' +
-        '<div class="progress"><i style="width:' + c.pct + '%"></i></div>' +
-        '<div class="progress-meta"><span>' + c.pct + '% funded</span><span>Ends ' + esc(c.end) + '</span></div>' +
+        (c.pct != null ? '<div class="progress"><i style="width:' + c.pct + '%"></i></div><div class="progress-meta"><span>' + c.pct + '% funded</span><span>Ends ' + esc(c.end) + '</span></div>' : '') +
         '<div class="campaign-actions"><a class="btn btn-navy" href="https://paystack.com/" target="_blank" rel="noopener">Donate</a>' +
-          '<a class="btn btn-outline" href="mailto:info@pureedenfoundation.com?subject=Volunteering">Volunteer</a></div>';
+          '<a class="btn btn-outline" href="mailto:info@pureedenfoundation.com?subject=Volunteering%20%2F%20Sponsorship%20-%20Dec%202026%20Outreach">Sponsor / Volunteer</a></div>';
     } else {
       inner +=
         '<p class="desc">' + esc(e.detail) + ' There is no fixed fundraising target for this event, but you can still support the work it represents.</p>' +
