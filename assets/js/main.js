@@ -371,6 +371,14 @@
     window.scrollTo(0, 0);
   }
 
+  function setCanonical(path) {
+    const url = 'https://pureedenfoundation.com' + path;
+    let link = document.querySelector('link[rel="canonical"]');
+    if (link) link.setAttribute('href', url);
+    const og = document.querySelector('meta[property="og:url"]');
+    if (og) og.setAttribute('content', url);
+  }
+
   function openArticle(id, push) {
     const a = findNews(id);
     if (!a) return;
@@ -378,6 +386,7 @@
     const base = location.protocol.indexOf('http') === 0 ? location.origin : 'https://pureedenfoundation.com';
     const shareUrl = base + '/stories/' + id + '/';
     document.title = a.title + ' — PureEden Foundation';
+    setCanonical('/stories/' + id + '/');
     v.innerHTML =
       '<article class="article">' +
         '<button class="back-link" data-home>← Back to News &amp; Updates</button>' +
@@ -463,12 +472,14 @@
 
     showView('campaign');
     document.title = e.title + ' — PureEden Foundation';
+    setCanonical('/?event=' + id);
     if (push !== false) history.pushState({ view: 'campaign', id: id }, '', '?event=' + id);
   }
 
   function goHome(push) {
     showView('home');
     document.title = 'PureEden Foundation — Enhancing the wellbeing of rural communities in Ghana';
+    setCanonical('/');
     if (push !== false) history.pushState({ view: 'home' }, '', location.pathname);
   }
 

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page moved — PureEden Foundation</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://pureedenfoundation.com/">
+  <link rel="icon" type="image/png" href="/assets/logo/favicon-512.png">
+  <script>
+    // Old WordPress URLs (e.g. /about-us/, /2024/10/..., /?p=123, /wp-content/...)
+    // no longer exist. Send visitors to the matching section of the new site.
+    (function () {
+      var p = location.pathname.toLowerCase();
+      var map = [
+        [/about/, '/#about'],
+        [/team|leadership|board/, '/#team'],
+        [/event|volunteer|donat|get-involved|support/, '/#events'],
+        [/news|blog|stor|update|\/20\d\d\//, '/#news'],
+        [/akropong/, '/?story=akropong'],
+        [/ntraban|yaara/, '/?story=ntraban'],
+        [/darkuman/, '/?story=darkuman'],
+        [/psychiatric|mental/, '/?story=accra-psychiatric-2025'],
+        [/menstrual|hygiene|sanitary/, '/?story=menstrual-health']
+      ];
+      var dest = '/';
+      // Specific story matches win over generic section matches.
+      for (var i = map.length - 1; i >= 0; i--) {
+        if (map[i][0].test(p)) { dest = map[i][1]; break; }
+      }
+      location.replace(dest);
+    })();
+  </script>
+</head>
+<body style="font-family:system-ui,-apple-system,sans-serif;background:#faf8f3;color:#1f2a25;padding:48px 24px;max-width:680px;margin:0 auto;line-height:1.6;">
+  <h1 style="font-size:24px;">This page has moved</h1>
+  <p>PureEden Foundation has a new website. <a href="/" style="color:#1c8a4e;font-weight:700;">Go to the homepage →</a></p>
+</body>
+</html>
