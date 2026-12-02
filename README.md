@@ -73,6 +73,14 @@ All articles, events, team members, and social links are managed in a single str
 - **`EVENTS`:** Add events with `type: 'upcoming'` or `type: 'past'`. When no `upcoming` events exist, the calendar automatically displays a clean empty-state prompt with a quick switch to past events.
 - **`TEAM` & `SOCIAL`:** Update leadership profiles or social feed cards directly in their respective arrays.
 
+After adding or editing a story in `NEWS`, rebuild its standalone, search-engine-friendly page at `stories/<id>/index.html`:
+
+```bash
+node tools/build-stories.js
+```
+
+For a brand-new story, also add its `https://pureedenfoundation.com/stories/<id>/` URL to `sitemap.xml`.
+
 ---
 
 ## Contact
